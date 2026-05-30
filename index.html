@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة الحب 🐻💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Tahoma;
+    background: radial-gradient(circle,#000,#111,#000);
+    color:white;
+}
+
+/* قلوب الخلفية */
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation:float 7s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes float{
+    0%{transform:translateY(110vh) scale(0.5);}
+    100%{transform:translateY(-10vh) scale(1.5);}
+}
+
+/* اللعبة */
+#game{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+/* دب */
+#bear img{
+    width:140px;
+    animation:idle 2s infinite;
+}
+
+@keyframes idle{
+    0%{transform:translateY(0px)}
+    50%{transform:translateY(-10px)}
+    100%{transform:translateY(0px)}
+}
+
+/* النص */
+#text{
+    font-size:30px;
+    margin:20px;
+}
+
+/* أزرار */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#ff4d88;
+    position:absolute;
+}
+
+/* عداد الحب */
+#loveBar{
+    width:80%;
+    height:25px;
+    border:2px solid white;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+#fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff4d88,#ff99cc);
+    transition:0.2s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <div id="bear"><img src="https://i.imgur.com/4M7IWwP.png"></div>
+    <div id="text">هلا سكوني 🐻💖</div>
+</div>
+
+<script>
+
+let stage = 0;
+let love = 0;
+
+const game = document.getElementById("game");
+
+/* تشغيل موسيقى (اختياري) */
+let audio = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a3d6a6f1f.mp3");
+audio.loop = true;
+
+document.body.addEventListener("click", ()=>audio.play(), {once:true});
+
+/* بداية القلوب */
+setInterval(()=>{
+    let h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},200);
+
+/* المراحل */
+function next(){
+
+    stage++;
+
+    /* 1 */
+    if(stage==1){
+        game.innerHTML=`
+        <div id="bear"><img src="https://i.imgur.com/4M7IWwP.png"></div>
+        <div id="text">عندي سؤال مهم الج 😳💖</div>
+        `;
+    }
+
+    /* 2 */
+    else if(stage==2){
+        game.innerHTML=`
+        <div id="bear"><img src="https://i.imgur.com/4M7IWwP.png"></div>
+        <div id="text">تسمحين أسألك؟ 🥺</div>
+        `;
+    }
+
+    /* 3 */
+    else if(stage==3){
+        game.innerHTML=`
+        <div id="bear"><img src="https://i.imgur.com/4M7IWwP.png"></div>
+        <div id="text">تحبيني؟ 💖🥺</div>
+
+        <button id="yes">نعم 💖</button>
+        <button id="no">لا 😒</button>
+        `;
+
+        const noBtn=document.getElementById("no");
+        const yesBtn=document.getElementById("yes");
+
+        noBtn.addEventListener("mouseover",()=>{
+            noBtn.style.left=Math.random()*80+"vw";
+            noBtn.style.top=Math.random()*80+"vh";
+        });
+
+        yesBtn.onclick=()=>{
+            love=30;
+            stage=4;
+            endGame();
+        };
+    }
+}
+
+/* النهاية */
+function endGame(){
+
+    game.innerHTML=`
+    <div id="bear"><img src="https://i.imgur.com/4M7IWwP.png"></div>
+    <div id="text">كنت أدري 😍💖</div>
+
+    <div id="loveBar">
+        <div id="fill"></div>
+    </div>
+
+    <h2>أحبج هواي 🐻💞</h2>
+    `;
+
+    let fill=document.getElementById("fill");
+    let val=0;
+
+    let interval=setInterval(()=>{
+        val+=2;
+        fill.style.width=val+"%";
+
+        if(val>=100){
+            clearInterval(interval);
+            finaleExplosion();
+        }
+    },40);
+}
+
+/* انفجار النهاية */
+function finaleExplosion(){
+
+    document.getElementById("text").innerHTML="💖 LOVE MAX 💖";
+
+    for(let i=0;i<40;i++){
+        let h=document.createElement("div");
+        h.innerHTML="💖";
+        h.style.position="absolute";
+        h.style.left="50%";
+        h.style.top="50%";
+        h.style.fontSize="20px";
+        h.style.animation="float 2s linear forwards";
+        document.body.appendChild(h);
+
+        setTimeout(()=>h.remove(),2000);
+    }
+}
+
+/* الضغط للتنقل */
+document.body.addEventListener("click",()=>{
+    if(stage<3){
+        next();
+    }
+});
+
+</script>
+
+</body>
+</html>
